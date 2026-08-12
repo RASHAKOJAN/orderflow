@@ -32,6 +32,18 @@ Place an order and watch stock drop:
 curl -X POST http://localhost:8080/orders -H 'Content-Type: application/json' -d '{"customerEmail":"you@example.com","productSku":"MOUSE","quantity":2,"totalPrice":50.00}'
 ```
 
+### Dashboard
+
+The React dashboard is not containerised yet, so it runs from the host:
+
+```bash
+cd frontend && npm install && npm run dev
+```
+
+Then open http://localhost:5173. Vite proxies `/api/orders` to port 8080 and
+`/api/inventory` to port 8081, so the browser makes same-origin requests and
+neither service needs CORS configuration.
+
 ### Working on the code
 
 During development it is faster to run one service on the host and leave the

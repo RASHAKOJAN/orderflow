@@ -85,15 +85,18 @@ would make the dashboard in phase 10 show nothing worth looking at.
 - [ ] Retry with backoff and a dead letter topic
 - [ ] Flyway migrations replacing `ddl-auto=update`
 
-## Phase 10 — React dashboard ⬅ next
+## Phase 10 — React dashboard ✅
 
 Pulled forward ahead of phases 7 to 9, so the system becomes something you can
 watch rather than something you curl.
 
-- [ ] Live order list, colour-coded by status
-- [ ] Form for placing an order
-- [ ] Current stock levels from inventory-service
-- [ ] Polling first, then upgraded to server-sent events
+- [x] Live order list, colour-coded by status
+- [x] Form for placing an order, with stock shown per product
+- [x] Current stock levels from inventory-service
+- [x] Vite dev proxy, so no CORS configuration is needed
+- [x] Polling every two seconds
+- [ ] Upgrade polling to server-sent events
+- [ ] Containerise the frontend and add it to compose
 
 ## Phase 11 — Deploy somewhere real
 
