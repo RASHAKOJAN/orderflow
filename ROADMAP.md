@@ -67,11 +67,17 @@ would make the dashboard in phase 10 show nothing worth looking at.
 - [x] State transitions live on the `Order` entity, not in the service
 - [x] Redelivery is safe: an order that is no longer PENDING is left alone
 
-## Phase 7 — CI/CD with GitHub Actions
+## Phase 7 — CI/CD with GitHub Actions ✅
 
-- [ ] Build and test on every push
-- [ ] Trivy image vulnerability scan
-- [ ] Push tagged images to Docker Hub
+- [x] Repository published at github.com/RASHAKOJAN/orderflow
+- [x] Both test suites run on every push, Testcontainers included
+- [x] Frontend build check
+- [x] Images built with a shared buildx cache
+- [x] Trivy scan failing the build on fixable HIGH or CRITICAL findings
+- [x] Three real vulnerabilities found and fixed before the gate went in
+- [ ] Push tagged images to Docker Hub — wired, waiting on the account secrets
+
+## Phase 8 — Observability ⬅ next
 
 ## Phase 8 — Observability
 
