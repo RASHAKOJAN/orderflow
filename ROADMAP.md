@@ -48,12 +48,16 @@ commit, so the repository history reads as a series of working states.
 - [x] Health checks, and `depends_on` waiting for Kafka and Postgres
 - [x] Whole system starts with a single `docker compose up --build`
 
-## Phase 6 — Testing ⬅ next
+## Phase 6 — Testing ✅
 
-- [ ] Testcontainers integration tests against real Kafka and Postgres
-- [ ] Unit tests for the ordering and validation rules
+- [x] Testcontainers integration tests against real Kafka and Postgres
+- [x] order-service: an order is persisted and its event reaches the topic
+- [x] order-service: invalid input is rejected before it reaches the database
+- [x] inventory-service: stock is reserved, and a redelivered event changes nothing
+- [x] inventory-service: an unfulfillable order is rejected without touching stock
+- [x] Verified the idempotency test fails when the guard is removed
 
-## Phase 7 — CI/CD with GitHub Actions
+## Phase 7 — CI/CD with GitHub Actions ⬅ next
 
 - [ ] Build and test on every push
 - [ ] Trivy image vulnerability scan
