@@ -1,7 +1,7 @@
-package com.orderflow.order.web;
+package com.orderflow.order.dto;
 
-import com.orderflow.order.domain.Order;
-import com.orderflow.order.domain.OrderStatus;
+import com.orderflow.order.entity.Order;
+import com.orderflow.order.entity.OrderStatus;
 
 import java.math.BigDecimal;
 import java.time.Instant;

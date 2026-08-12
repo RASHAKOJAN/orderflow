@@ -1,4 +1,4 @@
-package com.orderflow.order.web;
+package com.orderflow.order.dto;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Email;

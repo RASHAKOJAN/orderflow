@@ -1,5 +1,6 @@
-package com.orderflow.order.domain;
+package com.orderflow.order.repository;
 
+import com.orderflow.order.entity.Order;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.UUID;

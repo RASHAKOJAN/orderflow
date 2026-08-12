@@ -1,8 +1,8 @@
-package com.orderflow.order;
+package com.orderflow.order.service;
 
-import com.orderflow.order.domain.Order;
-import com.orderflow.order.domain.OrderRepository;
-import com.orderflow.order.web.CreateOrderRequest;
+import com.orderflow.order.dto.CreateOrderRequest;
+import com.orderflow.order.entity.Order;
+import com.orderflow.order.repository.OrderRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
