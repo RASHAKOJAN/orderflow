@@ -70,6 +70,11 @@ jobs:
       fail-fast: false
       matrix:
         service: [order-service, inventory-service]
+    # The secrets context is not allowed inside `if`, so it is hoisted into env
+    # here — env is allowed, and reads as empty when the secret is unset.
+    env:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -98,19 +103,19 @@ jobs:
           format: table
 
       - name: Log in to Docker Hub
-        if: ${{ github.ref == 'refs/heads/main' && secrets.DOCKERHUB_TOKEN != '' }}
+        if: ${{ github.ref == 'refs/heads/main' && env.DOCKERHUB_TOKEN != '' }}
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          username: ${{ env.DOCKERHUB_USERNAME }}
+          password: ${{ env.DOCKERHUB_TOKEN }}
 
       # Skipped until the Docker Hub secrets are configured, so the rest of the
       # pipeline stays green in the meantime.
       - name: Push image
-        if: ${{ github.ref == 'refs/heads/main' && secrets.DOCKERHUB_TOKEN != '' }}
+        if: ${{ github.ref == 'refs/heads/main' && env.DOCKERHUB_TOKEN != '' }}
         run: |
           LOCAL="orderflow-${{ matrix.service }}:${{ github.sha }}"
-          REMOTE="${{ secrets.DOCKERHUB_USERNAME }}/orderflow-${{ matrix.service }}"
+          REMOTE="$DOCKERHUB_USERNAME/orderflow-${{ matrix.service }}"
           docker tag "$LOCAL" "$REMOTE:${{ github.sha }}"
           docker tag "$LOCAL" "$REMOTE:latest"
           docker push "$REMOTE:${{ github.sha }}"
