@@ -93,7 +93,7 @@ jobs:
       # Unfixed ones are ignored: there is nothing to do about them yet, and a
       # gate nobody can satisfy gets switched off within a week.
       - name: Scan image for vulnerabilities
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: orderflow-${{ matrix.service }}:${{ github.sha }}
           scanners: vuln
