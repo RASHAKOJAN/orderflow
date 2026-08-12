@@ -19,6 +19,12 @@ services:
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
       CLUSTER_ID: orderflow-local-cluster
+      # Default is /tmp inside the container's writable layer, so every recreate
+      # silently wiped the event log while Postgres kept the orders — leaving
+      # orders nobody would ever answer for
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes:
+      - kafkadata:/var/lib/kafka/data
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
       interval: 10s
@@ -103,3 +109,4 @@ services:
 
 volumes:
   pgdata:
+  kafkadata:
