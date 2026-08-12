@@ -24,13 +24,14 @@ commit, so the repository history reads as a series of working states.
 - [x] `POST /orders`, `GET /orders`, `GET /orders/{id}`
 - [x] Bean validation returning 400 on bad input
 
-## Phase 3 — order-service: publish to Kafka ⬅ next
+## Phase 3 — order-service: publish to Kafka ✅
 
-- [ ] `OrderEventPublisher` writing `OrderCreated` to `orders.created`
-- [ ] Order id as the message key, so events for one order stay ordered
-- [ ] Verify the event appears in Kafka UI on port 8085
+- [x] `OrderEventProducer` writing `OrderCreated` to `orders.created`
+- [x] Topic declared in code so a fresh checkout creates it automatically
+- [x] Order id as the message key, so events for one order stay ordered
+- [x] `eventId` on every event, ready for consumer-side idempotency
 
-## Phase 4 — inventory-service: the first consumer
+## Phase 4 — inventory-service: the first consumer ⬅ next
 
 - [ ] Second Spring Boot service, its own schema
 - [ ] `@KafkaListener` on `orders.created`
