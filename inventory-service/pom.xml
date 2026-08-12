@@ -29,6 +29,9 @@
 	<properties>
 		<java.version>21</java.version>
 		<testcontainers.version>1.21.3</testcontainers.version>
+		<!-- Ahead of the version Spring Boot manages: CVE-2026-54291, a
+		     SCRAM-SHA-256-PLUS downgrade that defeats MITM protection -->
+		<postgresql.version>42.7.12</postgresql.version>
 	</properties>
 	<dependencies>
 		<dependency>

@@ -18,6 +18,10 @@ RUN mvn -B clean package -DskipTests
 # Only a JRE, no compiler and no build tools: a smaller image with less to attack.
 FROM eclipse-temurin:21-jre-alpine AS runtime
 
+# The base image lags behind Alpine's package fixes, so patch it at build
+# time rather than shipping known-vulnerable system libraries.
+RUN apk upgrade --no-cache
+
 # Containers run as root unless told otherwise. A process that escapes the
 # container should not land on the host with root privileges.
 RUN addgroup -S app && adduser -S -G app app
