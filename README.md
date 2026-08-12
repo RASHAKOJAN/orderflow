@@ -1,5 +1,7 @@
 # OrderFlow
 
+[![CI](https://github.com/rashakojan/orderflow/actions/workflows/ci.yml/badge.svg)](https://github.com/rashakojan/orderflow/actions/workflows/ci.yml)
+
 An event-driven order processing system built with Spring Boot and Apache Kafka,
 running entirely on Docker Compose.
 
