@@ -1,0 +1,11 @@
+target/
+build/
+dist/
+node_modules/
+
+.idea/
+*.iml
+*.iws
+
+*.log
+.DS_Store
