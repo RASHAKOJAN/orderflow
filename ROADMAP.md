@@ -31,14 +31,16 @@ commit, so the repository history reads as a series of working states.
 - [x] Order id as the message key, so events for one order stay ordered
 - [x] `eventId` on every event, ready for consumer-side idempotency
 
-## Phase 4 — inventory-service: the first consumer ⬅ next
+## Phase 4 — inventory-service: the first consumer ✅
 
-- [ ] Second Spring Boot service, its own schema
-- [ ] `@KafkaListener` on `orders.created`
-- [ ] Idempotency: store processed event ids, skip duplicates
-- [ ] Publish `InventoryReserved` / `InventoryRejected` back to Kafka
+- [x] Second Spring Boot service on port 8081, own `inventory` schema
+- [x] `@KafkaListener` on `orders.created`, consumer group `inventory-service`
+- [x] Idempotency: `processed_events` table, duplicates skipped
+- [x] Optimistic locking on stock so concurrent reservations cannot both win
+- [x] Publishes `RESERVED` / `REJECTED` to `inventory.results`
+- [x] Own copy of the event record — no shared jar between services
 
-## Phase 5 — Containerise the services
+## Phase 5 — Containerise the services ⬅ next
 
 - [ ] Multi-stage `Dockerfile` per service, non-root user
 - [ ] Add both services to `docker-compose.yml`
