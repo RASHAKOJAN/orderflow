@@ -13,20 +13,37 @@ Work in progress. Currently: infrastructure and the order service skeleton.
 
 ## Running locally
 
-Requires Docker and JDK 21. Nothing else — Maven ships with the project via `mvnw`.
+Requires Docker. That is the whole list — the services are compiled inside the
+build image, so no JDK or Maven is needed on the host.
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 ```
 
-That starts Kafka (KRaft mode, no Zookeeper), PostgreSQL, and a Kafka web UI on
-port 8085.
+| | |
+|---|---|
+| order-service | http://localhost:8080/orders |
+| inventory-service | http://localhost:8081/inventory |
+| Kafka UI | http://localhost:8085 |
+
+Place an order and watch stock drop:
 
 ```bash
-cd order-service && ./mvnw spring-boot:run
+curl -X POST http://localhost:8080/orders -H 'Content-Type: application/json' -d '{"customerEmail":"you@example.com","productSku":"MOUSE","quantity":2,"totalPrice":50.00}'
 ```
 
-Health check: http://localhost:8080/actuator/health
+### Working on the code
+
+During development it is faster to run one service on the host and leave the
+rest in containers, since a code change then costs a restart rather than an
+image rebuild:
+
+```bash
+docker compose up -d kafka postgres kafka-ui && cd order-service && ./mvnw spring-boot:run
+```
+
+That path needs JDK 21 on the host. The `application.properties` defaults point
+at `localhost`, and the compose file overrides them with container hostnames.
 
 ## Architecture
 

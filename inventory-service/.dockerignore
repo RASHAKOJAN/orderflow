@@ -1,0 +1,8 @@
+# Everything here is either rebuilt inside the image or irrelevant to it.
+# Keeping it out makes the build context smaller and the cache more stable.
+target/
+.idea/
+*.iml
+.git/
+.gitignore
+HELP.md

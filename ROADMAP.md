@@ -40,13 +40,15 @@ commit, so the repository history reads as a series of working states.
 - [x] Publishes `RESERVED` / `REJECTED` to `inventory.results`
 - [x] Own copy of the event record — no shared jar between services
 
-## Phase 5 — Containerise the services ⬅ next
+## Phase 5 — Containerise the services ✅
 
-- [ ] Multi-stage `Dockerfile` per service, non-root user
-- [ ] Add both services to `docker-compose.yml`
-- [ ] Whole system starts with a single `docker compose up`
+- [x] Multi-stage `Dockerfile` per service, non-root user, `.dockerignore`
+- [x] Dependency layer cached separately from the source layer
+- [x] Both services in `docker-compose.yml`, wired to the internal listener
+- [x] Health checks, and `depends_on` waiting for Kafka and Postgres
+- [x] Whole system starts with a single `docker compose up --build`
 
-## Phase 6 — Testing
+## Phase 6 — Testing ⬅ next
 
 - [ ] Testcontainers integration tests against real Kafka and Postgres
 - [ ] Unit tests for the ordering and validation rules
