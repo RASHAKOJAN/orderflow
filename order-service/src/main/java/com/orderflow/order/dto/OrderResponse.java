@@ -15,6 +15,7 @@ public record OrderResponse(
         int quantity,
         BigDecimal totalPrice,
         OrderStatus status,
+        String rejectionReason,
         Instant createdAt
 ) {
 
@@ -26,6 +27,7 @@ public record OrderResponse(
                 order.getQuantity(),
                 order.getTotalPrice(),
                 order.getStatus(),
+                order.getRejectionReason(),
                 order.getCreatedAt()
         );
     }

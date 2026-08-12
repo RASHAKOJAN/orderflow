@@ -40,6 +40,10 @@ public class Order {
     @Column(nullable = false)
     private Instant createdAt;
 
+    /** Only set when the order is rejected, so it stays nullable. */
+    @Column
+    private String rejectionReason;
+
     /** Required by JPA — never call this yourself. */
     protected Order() {
     }
@@ -54,8 +58,37 @@ public class Order {
         this.createdAt = Instant.now();
     }
 
+    /**
+     * State changes live on the entity rather than in the service, so an order
+     * can never be moved into a state it does not allow.
+     */
+    public void confirm() {
+        requirePending();
+        this.status = OrderStatus.CONFIRMED;
+    }
+
+    public void reject(String reason) {
+        requirePending();
+        this.status = OrderStatus.REJECTED;
+        this.rejectionReason = reason;
+    }
+
+    private void requirePending() {
+        if (status != OrderStatus.PENDING) {
+            throw new IllegalStateException("Order " + id + " is already " + status);
+        }
+    }
+
+    public boolean isPending() {
+        return status == OrderStatus.PENDING;
+    }
+
     public UUID getId() {
         return id;
+    }
+
+    public String getRejectionReason() {
+        return rejectionReason;
     }
 
     public String getCustomerEmail() {

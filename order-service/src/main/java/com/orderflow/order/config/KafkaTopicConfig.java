@@ -14,10 +14,24 @@ import org.springframework.kafka.config.TopicBuilder;
 public class KafkaTopicConfig {
 
     public static final String ORDERS_CREATED = "orders.created";
+    public static final String INVENTORY_RESULTS = "inventory.results";
 
     @Bean
     public NewTopic ordersCreatedTopic() {
         return TopicBuilder.name(ORDERS_CREATED)
+                .partitions(3)
+                .replicas(1)
+                .build();
+    }
+
+    /**
+     * Declared here as well as in inventory-service. Whichever service starts
+     * first creates it, and the listener never waits on a metadata refresh for
+     * a topic that does not exist yet.
+     */
+    @Bean
+    public NewTopic inventoryResultsTopic() {
+        return TopicBuilder.name(INVENTORY_RESULTS)
                 .partitions(3)
                 .replicas(1)
                 .build();

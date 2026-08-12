@@ -57,7 +57,17 @@ commit, so the repository history reads as a series of working states.
 - [x] inventory-service: an unfulfillable order is rejected without touching stock
 - [x] Verified the idempotency test fails when the guard is removed
 
-## Phase 7 — CI/CD with GitHub Actions ⬅ next
+## Phase 6.5 — Close the order lifecycle ✅
+
+Added out of sequence: without it every order sits at PENDING forever, which
+would make the dashboard in phase 10 show nothing worth looking at.
+
+- [x] `InventoryResultConsumer` in order-service listening to `inventory.results`
+- [x] Orders move PENDING → CONFIRMED or REJECTED, with a rejection reason
+- [x] State transitions live on the `Order` entity, not in the service
+- [x] Redelivery is safe: an order that is no longer PENDING is left alone
+
+## Phase 7 — CI/CD with GitHub Actions
 
 - [ ] Build and test on every push
 - [ ] Trivy image vulnerability scan
@@ -75,10 +85,15 @@ commit, so the repository history reads as a series of working states.
 - [ ] Retry with backoff and a dead letter topic
 - [ ] Flyway migrations replacing `ddl-auto=update`
 
-## Phase 10 — React dashboard
+## Phase 10 — React dashboard ⬅ next
 
-- [ ] Live order list
-- [ ] Status updates over WebSocket
+Pulled forward ahead of phases 7 to 9, so the system becomes something you can
+watch rather than something you curl.
+
+- [ ] Live order list, colour-coded by status
+- [ ] Form for placing an order
+- [ ] Current stock levels from inventory-service
+- [ ] Polling first, then upgraded to server-sent events
 
 ## Phase 11 — Deploy somewhere real
 
