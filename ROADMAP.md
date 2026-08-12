@@ -1,0 +1,83 @@
+# Roadmap
+
+Build order for OrderFlow. Each phase is independently runnable and ends with a
+commit, so the repository history reads as a series of working states.
+
+---
+
+## Phase 0 — Environment ✅
+
+- [x] Docker Desktop running
+- [x] JDK 21, Node, Homebrew installed
+- [x] Git configured, repository initialised
+
+## Phase 1 — Infrastructure ✅
+
+- [x] `docker-compose.yml` with Kafka (KRaft), PostgreSQL, Kafka UI
+- [x] Health checks on Kafka and Postgres
+- [x] Verified: topics, partitions, offsets, consumer groups, replay
+
+## Phase 2 — order-service: REST and persistence ✅
+
+- [x] Spring Boot project generated
+- [x] `Order` entity, `OrderRepository`, `OrderService`, `OrderController`
+- [x] `POST /orders`, `GET /orders`, `GET /orders/{id}`
+- [x] Bean validation returning 400 on bad input
+
+## Phase 3 — order-service: publish to Kafka ⬅ next
+
+- [ ] `OrderEventPublisher` writing `OrderCreated` to `orders.created`
+- [ ] Order id as the message key, so events for one order stay ordered
+- [ ] Verify the event appears in Kafka UI on port 8085
+
+## Phase 4 — inventory-service: the first consumer
+
+- [ ] Second Spring Boot service, its own schema
+- [ ] `@KafkaListener` on `orders.created`
+- [ ] Idempotency: store processed event ids, skip duplicates
+- [ ] Publish `InventoryReserved` / `InventoryRejected` back to Kafka
+
+## Phase 5 — Containerise the services
+
+- [ ] Multi-stage `Dockerfile` per service, non-root user
+- [ ] Add both services to `docker-compose.yml`
+- [ ] Whole system starts with a single `docker compose up`
+
+## Phase 6 — Testing
+
+- [ ] Testcontainers integration tests against real Kafka and Postgres
+- [ ] Unit tests for the ordering and validation rules
+
+## Phase 7 — CI/CD with GitHub Actions
+
+- [ ] Build and test on every push
+- [ ] Trivy image vulnerability scan
+- [ ] Push tagged images to Docker Hub
+
+## Phase 8 — Observability
+
+- [ ] Prometheus scraping Actuator metrics
+- [ ] Grafana dashboard, including Kafka consumer lag
+- [ ] Loki plus Promtail for aggregated logs
+
+## Phase 9 — Reliability patterns
+
+- [ ] Transactional outbox, closing the save-then-publish gap
+- [ ] Retry with backoff and a dead letter topic
+- [ ] Flyway migrations replacing `ddl-auto=update`
+
+## Phase 10 — React dashboard
+
+- [ ] Live order list
+- [ ] Status updates over WebSocket
+
+## Phase 11 — Deploy somewhere real
+
+- [ ] Oracle Cloud always-free instance or a small VPS
+- [ ] Domain plus HTTPS
+- [ ] Deployment triggered from CI
+
+## Phase 12 — Kubernetes (optional)
+
+- [ ] Local k3d cluster
+- [ ] Manifests or a Helm chart for each service
