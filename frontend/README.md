@@ -1,16 +1,30 @@
-# React + Vite
+# OrderFlow dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and Vite dashboard for watching orders move through the system.
 
-Currently, two official plugins are available:
+- **OrderForm** places an order and shows the stock available for each product.
+- **OrderTable** lists orders, colour-coded by status.
+- **StatusSummary** counts orders that are pending, confirmed or rejected.
+- **InventoryPanel** shows current stock from inventory-service.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The dashboard polls both services every two seconds.
 
-## React Compiler
+## Running
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Start the backend first, from the repository root:
 
-## Expanding the Oxlint configuration
+```bash
+docker compose up -d --build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Then start the dashboard:
+
+```bash
+npm install && npm run dev
+```
+
+Open http://localhost:5173.
+
+The Vite dev server proxies `/api/orders` to order-service on port 8080 and
+`/api/inventory` to inventory-service on port 8081. The browser only talks to
+port 5173, so neither service needs CORS configuration.

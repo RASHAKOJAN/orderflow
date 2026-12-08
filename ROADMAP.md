@@ -79,8 +79,6 @@ would make the dashboard in phase 10 show nothing worth looking at.
 
 ## Phase 8 — Observability ⬅ next
 
-## Phase 8 — Observability
-
 - [ ] Prometheus scraping Actuator metrics
 - [ ] Grafana dashboard, including Kafka consumer lag
 - [ ] Loki plus Promtail for aggregated logs

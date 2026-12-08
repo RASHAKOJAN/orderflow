@@ -11,7 +11,19 @@ consumers can be added without touching existing code.
 
 ## Status
 
-Work in progress. Currently: infrastructure and the order service skeleton.
+The full order lifecycle runs end to end: an order is placed, inventory reserves
+or rejects it through Kafka, and the order moves from `PENDING` to `CONFIRMED` or
+`REJECTED`.
+
+| Done | Next |
+|---|---|
+| Two Spring Boot services talking only through Kafka | Observability: Prometheus, Grafana, Loki |
+| Idempotent consumer and optimistic locking on stock | Transactional outbox, retries and a dead letter topic |
+| Testcontainers integration tests against real Kafka and Postgres | Cloud deployment |
+| GitHub Actions CI with a Trivy vulnerability gate | |
+| React dashboard with live order status | |
+
+The full build order is in [ROADMAP.md](ROADMAP.md).
 
 ## Running locally
 
@@ -62,18 +74,25 @@ at `localhost`, and the compose file overrides them with container hostnames.
 ## Architecture
 
 ```
-React dashboard
-      |
-      v
- order-service  --->  PostgreSQL
-      |
-      v
- Kafka topic: orders.created
-      |
-      +--> inventory-service     (reserves stock)
-      +--> notification-service  (sends emails)
-      +--> analytics-service     (real-time metrics)
+ React dashboard
+       |  REST
+       v
+ order-service  ------------------>  PostgreSQL (public schema)
+       |      ^
+       |      |  inventory.results   (RESERVED / REJECTED)
+       v      |
+ orders.created
+       |      |
+       v      |
+ inventory-service  -------------->  PostgreSQL (inventory schema)
 ```
+
+Both topics are keyed by order id, so every event about one order lands on the
+same partition and is processed in order. inventory-service records each
+`eventId` it handles, so a redelivered event changes nothing.
+
+New consumers, such as a notification service, can subscribe to
+`orders.created` later without any change to order-service.
 
 ## Design decisions
 
@@ -85,4 +104,9 @@ network, `EXTERNAL://localhost:9092` for services running on the host during
 development. A single advertised listener breaks one of the two.
 
 **Shared PostgreSQL container.** A schema per service keeps the
-database-per-service boundary without paying for three containers locally.
+database-per-service boundary without paying for a container per service locally.
+
+**Local credentials.** The `orderflow` / `orderflow` database credentials in
+`docker-compose.yml` and `application.properties` exist only for the local
+demo. A real deployment would take them from a secrets store or environment
+variables.
