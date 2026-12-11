@@ -9,6 +9,12 @@ Services communicate through Kafka events rather than direct HTTP calls, so the
 order service stays available even when downstream services are down, and new
 consumers can be added without touching existing code.
 
+![OrderFlow dashboard: seven orders confirmed, three rejected, with live stock levels](docs/screenshots/dashboard.png)
+
+The dashboard after ten orders. Orders that ask for more than the stock on hand,
+or for a product that does not exist, are rejected by inventory-service and the
+reason is shown next to them.
+
 ## Status
 
 The full order lifecycle runs end to end: an order is placed, inventory reserves
@@ -90,6 +96,12 @@ at `localhost`, and the compose file overrides them with container hostnames.
 Both topics are keyed by order id, so every event about one order lands on the
 same partition and is processed in order. inventory-service records each
 `eventId` it handles, so a redelivered event changes nothing.
+
+![An OrderCreated event in Kafka UI, with the order id as the message key](docs/screenshots/kafka-message.png)
+
+An `OrderCreated` event on `orders.created`, seen in Kafka UI. The message key is
+the order id, and the `eventId` in the body is what inventory-service uses to
+detect duplicates.
 
 New consumers, such as a notification service, can subscribe to
 `orders.created` later without any change to order-service.
